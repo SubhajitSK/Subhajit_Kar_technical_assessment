@@ -1,0 +1,109 @@
+.pipeline-node {
+  --node-accent: #6366f1;
+}
+
+.react-flow__node.selected > div {
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15), 0 8px 32px rgba(0, 0, 0, 0.45);
+  border-color: var(--node-accent, #6366f1) !important;
+}
+
+.react-flow__node.selected > div::before {
+  opacity: 1 !important;
+}
+
+.react-flow__node > div:hover {
+  border-color: var(--node-accent, #6366f1);
+}
+
+.react-flow__node > div:hover::before {
+  opacity: 1;
+}
+
+.react-flow__background line {
+  stroke: #2e3442;
+  stroke-opacity: 0.5;
+}
+
+.react-flow__background circle {
+  fill: #2e3442;
+  fill-opacity: 0.5;
+}
+
+.react-flow__background {
+  background: #0f1419;
+}
+
+.react-flow__pane {
+  cursor: grab;
+}
+
+.react-flow__pane:active {
+  cursor: grabbing;
+}
+
+.react-flow__controls {
+  border: 1px solid #2e3442;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+  background: #1a1f29;
+}
+
+.react-flow__controls-button {
+  background: #1a1f29;
+  border-bottom: 1px solid #2e3442;
+  fill: #e8eaf0;
+  transition: all 0.2s;
+  width: 32px;
+  height: 32px;
+}
+
+.react-flow__controls-button:hover {
+  background: #232936;
+  fill: #6366f1;
+}
+
+.react-flow__controls-button:last-child {
+  border-bottom: none;
+}
+
+.react-flow__minimap {
+  border: 1px solid #2e3442;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+  background: #1a1f29;
+}
+
+.react-flow__handle {
+  width: 12px;
+  height: 12px;
+  border: 2.5px solid #1a1f29;
+  transition: all 0.2s;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  background: var(--node-accent, #6366f1);
+}
+
+.react-flow__handle:hover {
+  width: 14px;
+  height: 14px;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--node-accent, #6366f1) 20%, transparent);
+}
+
+.react-flow__handle-left {
+  left: -6px;
+}
+
+.react-flow__handle-right {
+  right: -6px;
+}
+
+.react-flow__edge-path {
+  stroke: #6366f1;
+  stroke-width: 2.5;
+}
+
+.react-flow__edge.selected .react-flow__edge-path {
+  stroke: #818cf8;
+  stroke-width: 3;
+}

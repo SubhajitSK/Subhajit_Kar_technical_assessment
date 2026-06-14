@@ -1,47 +1,27 @@
-// outputNode.js
+import { createNode } from './createNode';
+import { FileOutput } from 'lucide-react';
 
-import { useState } from 'react';
-import { Handle, Position } from 'reactflow';
-
-export const OutputNode = ({ id, data }) => {
-  const [currName, setCurrName] = useState(data?.outputName || id.replace('customOutput-', 'output_'));
-  const [outputType, setOutputType] = useState(data.outputType || 'Text');
-
-  const handleNameChange = (e) => {
-    setCurrName(e.target.value);
-  };
-
-  const handleTypeChange = (e) => {
-    setOutputType(e.target.value);
-  };
-
-  return (
-    <div style={{width: 200, height: 80, border: '1px solid black'}}>
-      <Handle
-        type="target"
-        position={Position.Left}
-        id={`${id}-value`}
-      />
-      <div>
-        <span>Output</span>
-      </div>
-      <div>
-        <label>
-          Name:
-          <input 
-            type="text" 
-            value={currName} 
-            onChange={handleNameChange} 
-          />
-        </label>
-        <label>
-          Type:
-          <select value={outputType} onChange={handleTypeChange}>
-            <option value="Text">Text</option>
-            <option value="File">Image</option>
-          </select>
-        </label>
-      </div>
-    </div>
-  );
-}
+export const OutputNode = createNode({
+  title: 'Output',
+  icon: FileOutput,
+  accent: '#f59e0b',
+  handles: [{ type: 'target', position: 'left', idSuffix: 'value' }],
+  fields: [
+    {
+      name: 'outputName',
+      label: 'Name',
+      type: 'text',
+      default: (id) => id.replace('customOutput-', 'output_'),
+    },
+    {
+      name: 'outputType',
+      label: 'Type',
+      type: 'select',
+      default: 'Text',
+      options: [
+        { value: 'Text', label: 'Text' },
+        { value: 'Image', label: 'Image' },
+      ],
+    },
+  ],
+});

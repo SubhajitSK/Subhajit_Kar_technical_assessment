@@ -1,34 +1,23 @@
-// llmNode.js
+import { createNode } from './createNode';
+import { Bot } from 'lucide-react';
 
-import { Handle, Position } from 'reactflow';
-
-export const LLMNode = ({ id, data }) => {
-
-  return (
-    <div style={{width: 200, height: 80, border: '1px solid black'}}>
-      <Handle
-        type="target"
-        position={Position.Left}
-        id={`${id}-system`}
-        style={{top: `${100/3}%`}}
-      />
-      <Handle
-        type="target"
-        position={Position.Left}
-        id={`${id}-prompt`}
-        style={{top: `${200/3}%`}}
-      />
-      <div>
-        <span>LLM</span>
-      </div>
-      <div>
-        <span>This is a LLM.</span>
-      </div>
-      <Handle
-        type="source"
-        position={Position.Right}
-        id={`${id}-response`}
-      />
-    </div>
-  );
-}
+export const LLMNode = createNode({
+  title: 'LLM',
+  icon: Bot,
+  accent: '#8b5cf6',
+  minHeight: 100,
+  handles: [
+    { type: 'target', position: 'left', idSuffix: 'system', style: { top: '33%' } },
+    { type: 'target', position: 'left', idSuffix: 'prompt', style: { top: '66%' } },
+    { type: 'source', position: 'right', idSuffix: 'response' },
+  ],
+  renderContent: () => (
+    <p className="mt-1 p-2 px-2.5 text-vs-text-muted text-xs leading-relaxed rounded-vs-sm border"
+      style={{
+        backgroundColor: 'color-mix(in srgb, #2e3442 30%, transparent)',
+        borderColor: 'color-mix(in srgb, #2e3442 50%, transparent)',
+      }}>
+      Sends system and prompt inputs to a language model and returns a response.
+    </p>
+  ),
+});
